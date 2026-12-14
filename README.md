@@ -1,4 +1,4 @@
-# POWER SOKO ⚡
+# POWER SOKO 
 ### IoT-Based Smart Peer-to-Peer Energy Trading System
 
 **Connecting Energy Producers and Consumers Through Smart Energy Trading**
