@@ -1,0 +1,24 @@
+# Backend (Python/Django)
+backend/venv/
+backend/**/__pycache__/
+backend/*.pyc
+backend/db.sqlite3
+backend/.env
+backend/staticfiles/
+
+# Frontend (Node/Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# IoT firmware (PlatformIO)
+iot-firmware/.pio/
+iot-firmware/src/config.h
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

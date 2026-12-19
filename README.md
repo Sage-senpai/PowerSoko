@@ -253,17 +253,62 @@ For hardware development:
 - DC LED load
 - Suitable wiring and circuit protection
 
+### Repository Layout
+
+```
+powersoko/
+├── frontend/       React + Vite + Tailwind marketplace UI
+├── backend/        Django REST Framework API
+├── iot-firmware/   ESP32 firmware (PlatformIO)
+└── docs/           Architecture notes and API reference
+```
+
+See [docs/architecture.md](docs/architecture.md) for the full API surface and data flow.
+
+### Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+source venv/Scripts/activate   # Windows Git Bash; use `venv\Scripts\activate` in cmd/PowerShell
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py createsuperuser   # optional, for /admin/
+python manage.py runserver
+```
+
+API runs at `http://localhost:8000/api/`. Uses SQLite by default; set `DATABASE_NAME` and friends in `.env` to point at Postgres/Supabase instead.
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Runs at `http://localhost:5173` and proxies `/api` requests to the backend.
+
+### IoT Firmware Setup
+
+```bash
+cd iot-firmware
+cp src/config.example.h src/config.h   # fill in WiFi + backend details
+# Open in PlatformIO (VS Code extension) and upload to the ESP32
+```
+
 ### Development Process
 
 The project is developed in separate areas:
 
-1. **Frontend:** Building the user interface and energy marketplace.
-2. **Backend:** Developing APIs, user management, energy listings and transactions.
-3. **Database:** Managing users, devices, energy readings and token balances.
-4. **IoT:** Programming the ESP32 to collect sensor readings and control electrical connections.
-5. **Integration:** Connecting the hardware, backend and frontend.
+1. **Frontend** (`frontend/`): User interface — dashboard, marketplace, wallet, device views.
+2. **Backend** (`backend/`): APIs for users, energy readings, marketplace listings, wallet transactions.
+3. **Database:** Managed through Django models/migrations; see each app's `models.py`.
+4. **IoT** (`iot-firmware/`): ESP32 firmware collecting sensor readings and posting them to the backend.
+5. **Integration:** Connecting the hardware, backend and frontend end to end.
 
-Detailed installation commands and environment configuration will be added as the codebase develops.
+Pick a folder, read its code, and open a PR. The backend already has working register/login, energy summary, marketplace listing/purchase, wallet and device-reading-ingestion endpoints to build against.
 
 ---
 
