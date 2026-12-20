@@ -213,7 +213,7 @@ export default function AboutUs() {
             </div>
             <Link
               to="/register"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-solar px-5 py-3 text-sm font-semibold text-forest-950 transition hover:bg-solar-hover"
+              className="inline-flex shrink-0 items-center gap-5 rounded-lg bg-solar px-5 py-3 text-sm font-semibold text-forest-950 transition hover:bg-solar-hover"
             >
               <span>Join Power Soko</span>
               <span aria-hidden="true">→</span>
