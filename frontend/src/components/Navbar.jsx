@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/logo.png";
 
 const publicLinks = [
   { to: "/", label: "Home" },
@@ -31,7 +32,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 text-xl font-bold tracking-tight"
         >
-          <SolarLogoIcon className="h-7 w-7 text-solar" />
+          <img src={logo} alt="Power Soko Logo" className="h-17 w-17 rounded-full" />
           <span>
             <span className="text-white">Power </span>
             <span className="text-solar">Soko</span>
