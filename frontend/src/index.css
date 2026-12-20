@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+@theme {
+  --color-forest-950: #0d2117;
+  --color-forest-900: #122b1e;
+  --color-forest-800: #1a3b2a;
+  --color-forest-700: #244e38;
+  --color-cream: #faf8f0;
+  --color-sand: #f3eccd;
+  --color-sand-dark: #e6ddb8;
+  --color-solar: #ebb13d;
+  --color-solar-hover: #dfa129;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: #122b1e;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 }
