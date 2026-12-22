@@ -6,10 +6,10 @@ class User(AbstractUser):
     class Role(models.TextChoices):
         PRODUCER = "producer", "Producer"
         CONSUMER = "consumer", "Consumer"
-        BOTH = "both", "Both"
+        PROSUMER = "prosumer", "Prosumer"
 
     household_name = models.CharField(max_length=120, blank=True)
-    role = models.CharField(max_length=10, choices=Role.choices, default=Role.BOTH)
+    role = models.CharField(max_length=10, choices=Role.choices, default=Role.PROSUMER)
 
     def __str__(self):
         return self.household_name or self.username
