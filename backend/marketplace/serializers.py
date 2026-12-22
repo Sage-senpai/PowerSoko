@@ -15,11 +15,18 @@ class ListingSerializer(serializers.ModelSerializer):
             "price_tokens",
             "status",
             "created_at",
+            "authorized_at",
+            "delivered_at",
+            "delivered_wh",
         ]
-        read_only_fields = ["id", "status", "created_at", "household_name"]
+        read_only_fields = fields
 
 
 class CreateListingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Listing
         fields = ["energy_wh", "price_tokens"]
+
+
+class DeliveryConfirmationSerializer(serializers.Serializer):
+    delivered_wh = serializers.DecimalField(max_digits=10, decimal_places=3)

@@ -8,8 +8,6 @@ class DeviceKeyAuthentication(authentication.BaseAuthentication):
 
     def authenticate(self, request):
         key = request.headers.get("X-Device-Key")
-        if not key:
-            return None
-        if key != settings.IOT_DEVICE_API_KEY:
-            raise exceptions.AuthenticationFailed("Invalid device key.")
+        if not key or key != settings.IOT_DEVICE_API_KEY:
+            raise exceptions.AuthenticationFailed("Missing or invalid device key.")
         return (None, None)

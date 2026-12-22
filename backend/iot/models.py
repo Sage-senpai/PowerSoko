@@ -15,5 +15,8 @@ class Device(models.Model):
     last_reading_w = models.DecimalField(max_digits=10, decimal_places=3, default=0)
     last_seen = models.DateTimeField(null=True, blank=True)
 
+    class Meta:
+        unique_together = ["user", "name"]
+
     def __str__(self):
         return self.name
