@@ -74,6 +74,12 @@ if config("DATABASE_NAME", default=""):
             "PASSWORD": config("DATABASE_PASSWORD", default=""),
             "HOST": config("DATABASE_HOST", default="localhost"),
             "PORT": config("DATABASE_PORT", default="5432"),
+            # Supabase's Postgres requires SSL; local Postgres usually doesn't need it.
+            "OPTIONS": (
+                {"sslmode": "require"}
+                if config("DATABASE_SSL_REQUIRE", default=True, cast=bool)
+                else {}
+            ),
         }
     }
 else:
@@ -129,3 +135,9 @@ IOT_DEVICE_API_KEY = config("IOT_DEVICE_API_KEY", default="change-me-device-key"
 
 # Used by the energy pricing feature to look up local weather conditions.
 WEATHER_API_KEY = config("WEATHER_API_KEY", default="")
+
+# Only needed if a feature later talks to Supabase's own API (Auth/Storage/Realtime)
+# instead of just using it as a Postgres host via DATABASE_* above.
+SUPABASE_URL = config("SUPABASE_URL", default="")
+SUPABASE_ANON_KEY = config("SUPABASE_ANON_KEY", default="")
+SUPABASE_SERVICE_ROLE_KEY = config("SUPABASE_SERVICE_ROLE_KEY", default="")
