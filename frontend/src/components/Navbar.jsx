@@ -24,15 +24,15 @@ export default function Navbar() {
   const isRegisterPage = location.pathname === "/register";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-forest-800/80 bg-forest-900 text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-40  border-forest-800/80 bg-forest-900 text-white">
+      <div className="mx-auto flex max-w-20xl items-center justify-between px-30 py-4">
         {/* Brand Logo */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 text-xl font-bold tracking-tight"
+          className="flex items-center gap-2.5 text-4xl font-medium tracking-tight"
         >
-          <img src={logo} alt="Power Soko Logo" className="h-17 w-17 rounded-full" />
+          <img src={logo} alt="Power Soko Logo" className="h-10 w- rounded-full" />
           <span>
             <span className="text-white">Power </span>
             <span className="text-solar">Soko</span>
