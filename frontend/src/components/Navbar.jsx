@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40  border-forest-800/80 bg-forest-900 text-white">
-      <div className="mx-auto flex max-w-20xl items-center justify-between px-30 py-4">
+     <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
         {/* Brand Logo */}
         <Link
           to="/"

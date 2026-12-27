@@ -76,9 +76,7 @@ export default function AboutUs() {
                 alt="Kenyan home in Homa Bay"
                 className="h-[340px] w-full object-cover sm:h-[400px]"
               />
-              <div className="absolute bottom-3.5 left-3.5 rounded-md bg-forest-950/85 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">
-                Homa Bay, Kenya · Brian Ayara · CC BY-SA 4.0
-              </div>
+             
             </div>
           </div>
         </div>

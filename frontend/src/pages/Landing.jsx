@@ -47,8 +47,8 @@ export default function Landing() {
               <img
                 src={heroImg}
                 alt="Kenyan household with rooftop solar panels"
-                className="h-[360px] w-full object-cover sm:h-[440px]"
-              />
+                className="h-[340px] w-full object-cover sm:h-[400px]"
+              />    
               <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-forest-950/90 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-solar" />
                 <span>Solar energy in motion</span>
@@ -76,6 +76,7 @@ export default function Landing() {
             <span>Built for Kenyan communities</span>
           </div>
         </div>
+        
       </section>
     </div>
   );
