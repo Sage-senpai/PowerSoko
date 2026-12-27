@@ -27,12 +27,18 @@
 | POST | `/auth/login/` | none | Returns token |
 | GET | `/users/me/` | token | Current user |
 | GET | `/energy/summary/` | token | Generated/consumed/surplus Wh + token balance |
-| GET/POST | `/marketplace/listings/` | token | List or create surplus energy offers |
-| POST | `/marketplace/listings/<id>/purchase/` | token | Buy a listing, moves tokens between wallets |
+| GET/POST | `/marketplace/listings/` | token | List available offers, or create one as a producer |
+| POST | `/marketplace/listings/<id>/purchase/` | token | Buy a listing: moves tokens, sets status `authorized` |
+| POST | `/marketplace/listings/<id>/confirm-delivery/` | `X-Device-Key` header | Consumer's sensor confirms delivered Wh, sets status `delivered` |
 | GET | `/wallet/` | token | Token balance |
 | GET | `/wallet/transactions/` | token | Transaction history |
-| GET | `/iot/devices/` | token | Devices belonging to the current user |
+| GET/POST | `/iot/devices/` | token | List, or register, devices belonging to the current user |
 | POST | `/iot/readings/` | `X-Device-Key` header | ESP32 posts a sensor sample here |
+
+A listing moves through `available -> authorized -> delivered` (or `cancelled`). `authorized` means
+the buyer has paid and the consumer's branch should be live; `delivered` means the consumer's sensor
+confirmed the energy actually flowed. `X-Device-Key` endpoints require the header on every request —
+a missing or wrong key is rejected (403), it is never treated as "no credentials supplied."
 
 ## Data flow
 
@@ -48,11 +54,15 @@ Producer lists surplus
 Consumer buys it
    -> POST /api/marketplace/listings/<id>/purchase/
    -> wallet.Transaction created for both sides, balances updated
-   -> (future) authorises MOSFET distribution for the buyer's branch
+   -> listing status -> authorized (consumer's branch should now be live)
+
+Consumer's ESP32/MOSFET node confirms the sensor-measured delivery
+   -> POST /api/marketplace/listings/<id>/confirm-delivery/   (X-Device-Key)
+   -> listing status -> delivered, delivered_wh recorded
 ```
 
 ## Not yet implemented
 
-- MOSFET distribution authorisation after a purchase (currently accounting-only).
+- The firmware doesn't yet drive a MOSFET or call `confirm-delivery/` itself — `iot-firmware/` only
+  posts readings. Wiring the actual switching + confirmation call is still open.
 - Weather API integration for pricing (`WEATHER_API_KEY` is already wired into settings).
-- Device registration flow (devices are currently created implicitly on first reading).

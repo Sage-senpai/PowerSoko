@@ -7,11 +7,14 @@ from .models import Device
 from .serializers import DeviceReadingSerializer, DeviceSerializer
 
 
-class DeviceListView(generics.ListAPIView):
+class DeviceListView(generics.ListCreateAPIView):
     serializer_class = DeviceSerializer
 
     def get_queryset(self):
         return Device.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
 
 
 class DeviceReadingIngestView(APIView):

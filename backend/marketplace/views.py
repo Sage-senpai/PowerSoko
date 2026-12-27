@@ -1,14 +1,19 @@
 from django.db import transaction
 from django.utils import timezone
-from rest_framework import generics, status
+from rest_framework import generics, permissions, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from iot.authentication import DeviceKeyAuthentication
 from wallet.models import Transaction, Wallet
 
 from .models import Listing
-from .serializers import CreateListingSerializer, ListingSerializer
+from .serializers import (
+    CreateListingSerializer,
+    DeliveryConfirmationSerializer,
+    ListingSerializer,
+)
 
 
 class ListingListCreateView(generics.ListCreateAPIView):
@@ -58,9 +63,35 @@ class ListingPurchaseView(APIView):
                 description=f"Sold {listing.energy_wh} Wh to {request.user}",
             )
 
-            listing.status = Listing.Status.SOLD
+            listing.status = Listing.Status.AUTHORIZED
             listing.consumer = request.user
-            listing.sold_at = timezone.now()
+            listing.authorized_at = timezone.now()
             listing.save()
+
+        return Response(ListingSerializer(listing).data, status=status.HTTP_200_OK)
+
+
+class ListingDeliveryConfirmationView(APIView):
+    """The consumer's ESP32/MOSFET node calls this once its sensor confirms
+    the authorised energy actually flowed, closing out the transaction."""
+
+    authentication_classes = [DeviceKeyAuthentication]
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, pk):
+        serializer = DeliveryConfirmationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            listing = Listing.objects.select_for_update().get(
+                pk=pk, status=Listing.Status.AUTHORIZED
+            )
+        except Listing.DoesNotExist:
+            raise ValidationError("This listing is not awaiting delivery confirmation.")
+
+        listing.status = Listing.Status.DELIVERED
+        listing.delivered_at = timezone.now()
+        listing.delivered_wh = serializer.validated_data["delivered_wh"]
+        listing.save()
 
         return Response(ListingSerializer(listing).data, status=status.HTTP_200_OK)

@@ -9,6 +9,7 @@ class DeviceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Device
         fields = ["id", "name", "status", "last_reading_w", "last_seen"]
+        read_only_fields = ["id", "status", "last_reading_w", "last_seen"]
 
 
 class DeviceReadingSerializer(serializers.Serializer):

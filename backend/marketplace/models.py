@@ -5,7 +5,11 @@ from django.db import models
 class Listing(models.Model):
     class Status(models.TextChoices):
         AVAILABLE = "available", "Available"
-        SOLD = "sold", "Sold"
+        # Buyer has paid; the consumer's branch is authorised for
+        # distribution but the sensor hasn't confirmed delivery yet.
+        AUTHORIZED = "authorized", "Authorized"
+        # Sensors confirmed the energy actually flowed to the consumer.
+        DELIVERED = "delivered", "Delivered"
         CANCELLED = "cancelled", "Cancelled"
 
     producer = models.ForeignKey(
@@ -22,7 +26,9 @@ class Listing(models.Model):
     price_tokens = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.AVAILABLE)
     created_at = models.DateTimeField(auto_now_add=True)
-    sold_at = models.DateTimeField(null=True, blank=True)
+    authorized_at = models.DateTimeField(null=True, blank=True)
+    delivered_at = models.DateTimeField(null=True, blank=True)
+    delivered_wh = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]
