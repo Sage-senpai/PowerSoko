@@ -59,9 +59,9 @@ export default function Landing() {
       </section>
 
       {/* Bottom 3-Column Feature Strip */}
-      <section className="border-t border-sand-dark/60 bg-sand">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 sm:grid-cols-3">
-          <div className="flex items-center gap-3 text-sm font-semibold text-forest-900">
+      <section >
+        <div className="mx-auto grid p-30 gap-6 sm:grid-cols-3 border-t border-sand-dark/60 py-4 bg-sand">
+          <div className="flex items-center gap-3 bg-sand text-sm font-semibold text-forest-900">
             <SolarPanelMiniIcon className="h-5 w-5 shrink-0 text-forest-900" />
             <span>Locally generated solar</span>
           </div>
@@ -76,7 +76,67 @@ export default function Landing() {
             <span>Built for Kenyan communities</span>
           </div>
         </div>
-        
+        <div className="mx-auto max-w-7xl px-6">
+          
+          <div className="flex items-center py-4 gap-2 text-xs font-semibold tracking-[0.14em] text-forest-800 uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-solar py-4" />
+            <span>The Platform</span>
+          </div>
+
+          <h2 className="mt-2 text-2xl font-bold text-forest-900 sm:text-3xl">
+            Make the most of local power
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-forest-800/80 sm:text-base">
+            Power Soko brings generation, sharing, and energy tracking into one
+            place.
+          </p>
+          
+          
+
+          <div className="mt-8 bg-cream grid gap-6 py-6 md:grid-cols-3">
+            {/* Card 1 */}
+            <div className="rounded-2xl border border-sand-dark/60 bg-white p-7 shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sand text-forest-900">
+               <SolarPanelMiniIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-6 text-lg font-bold text-forest-900">
+                Share surplus power
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-forest-800/80">
+                Turn extra generation into an offer and set the terms that work
+                for your household.
+              </p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="rounded-2xl border border-sand-dark/60 bg-white p-7 shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sand text-forest-900">
+                <HomeMiniIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-6 text-lg font-bold text-forest-900">
+                Find energy nearby
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-forest-800/80">
+                Compare offers from verified local producers by price, distance,
+                and availability.
+              </p>
+            </div>
+
+            {/* Card 3 */}
+            <div className="rounded-2xl border border-sand-dark/60 bg-white p-7 shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sand text-forest-900">
+                <ChartMiniIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-6 text-lg font-bold text-forest-900">
+                Understand your energy
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-forest-800/80">
+                See what you generate, use, and share with readings from your
+                connected meter.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
@@ -107,6 +167,22 @@ function CommunityMiniIcon({ className }) {
       <path strokeLinecap="round" d="M4 18c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" />
       <circle cx="16.5" cy="9.5" r="2.2" />
       <path strokeLinecap="round" d="M16.5 14c1.9 0 3.5 1.3 3.5 3.2" />
+    </svg>
+  );
+}
+
+function HomeMiniIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+    </svg>
+  );
+}
+
+function ChartMiniIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M5 15l4-4 4 3 6-7" />
     </svg>
   );
 }
