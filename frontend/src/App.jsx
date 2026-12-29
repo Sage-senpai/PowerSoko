@@ -6,10 +6,12 @@ import { AuthProvider } from "./context/AuthContext";
 import AboutUs from "./pages/AboutUs";
 import Dashboard from "./pages/Dashboard";
 import Devices from "./pages/Devices";
+import ForgotPassword from "./pages/ForgotPassword";
 import HowItWorks from "./pages/HowItWorks";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Marketplace from "./pages/Marketplace";
+import NotFound from "./pages/NotFound";
 import Register from "./pages/Register";
 import Wallet from "./pages/Wallet";
 
@@ -26,6 +28,7 @@ export default function App() {
               <Route path="/about" element={<AboutUs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route
                 path="/dashboard"
                 element={
@@ -58,6 +61,7 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />
