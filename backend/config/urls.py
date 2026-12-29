@@ -8,4 +8,5 @@ urlpatterns = [
     path("api/", include("marketplace.urls")),
     path("api/", include("wallet.urls")),
     path("api/", include("iot.urls")),
+    path("api/pricing/", include("pricing.urls")),
 ]

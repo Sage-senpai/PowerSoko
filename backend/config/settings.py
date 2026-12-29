@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "marketplace",
     "wallet",
     "iot",
+    "pricing",
 ]
 
 MIDDLEWARE = [
@@ -135,6 +136,18 @@ IOT_DEVICE_API_KEY = config("IOT_DEVICE_API_KEY", default="change-me-device-key"
 
 # Used by the energy pricing feature to look up local weather conditions.
 WEATHER_API_KEY = config("WEATHER_API_KEY", default="")
+
+# Prototype's fixed location (Kiambu, Kenya) used to look up weather for pricing.
+LOCATION_LAT = config("LOCATION_LAT", default=-1.1714, cast=float)
+LOCATION_LON = config("LOCATION_LON", default=36.8356, cast=float)
+
+# Suggested price = energy_wh * PRICING_BASE_TOKENS_PER_WH * a weather multiplier
+# clamped between PRICING_MIN_MULTIPLIER and PRICING_MAX_MULTIPLIER.
+PRICING_BASE_TOKENS_PER_WH = config(
+    "PRICING_BASE_TOKENS_PER_WH", default=0.05, cast=float
+)
+PRICING_MIN_MULTIPLIER = config("PRICING_MIN_MULTIPLIER", default=0.85, cast=float)
+PRICING_MAX_MULTIPLIER = config("PRICING_MAX_MULTIPLIER", default=1.25, cast=float)
 
 # Only needed if a feature later talks to Supabase's own API (Auth/Storage/Realtime)
 # instead of just using it as a Postgres host via DATABASE_* above.

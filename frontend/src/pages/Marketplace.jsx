@@ -9,6 +9,9 @@ export default function Marketplace() {
   const [form, setForm] = useState({ energy_wh: "", price_tokens: "" });
   const [submitting, setSubmitting] = useState(false);
   const [purchasingId, setPurchasingId] = useState(null);
+  const [suggestion, setSuggestion] = useState(null);
+  const [suggesting, setSuggesting] = useState(false);
+  const [suggestError, setSuggestError] = useState("");
 
   function loadListings() {
     setLoading(true);
@@ -22,6 +25,30 @@ export default function Marketplace() {
   useEffect(() => {
     loadListings();
   }, []);
+
+  async function handleSuggestPrice() {
+    if (!form.energy_wh) {
+      setSuggestError("Enter the energy available first.");
+      return;
+    }
+    setSuggestError("");
+    setSuggesting(true);
+    try {
+      const res = await api.get("/pricing/suggested-price/", {
+        params: { energy_wh: form.energy_wh },
+      });
+      setSuggestion(res.data);
+      setForm((prev) => ({ ...prev, price_tokens: res.data.suggested_price_tokens }));
+    } catch (err) {
+      const data = err.response?.data;
+      const firstMsg =
+        data?.detail || (data && typeof data === "object" ? Object.values(data).flat()[0] : null);
+      setSuggestError(firstMsg || "Could not get a price suggestion right now.");
+      setSuggestion(null);
+    } finally {
+      setSuggesting(false);
+    }
+  }
 
   async function handleCreateListing(e) {
     e.preventDefault();
@@ -120,9 +147,19 @@ export default function Marketplace() {
                 />
               </label>
               <label className="block">
-                <span className="text-sm font-semibold text-forest-900">
-                  Price (tokens)
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-forest-900">
+                    Price (tokens)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleSuggestPrice}
+                    disabled={suggesting}
+                    className="text-xs font-semibold text-forest-800 hover:underline disabled:opacity-60"
+                  >
+                    {suggesting ? "Checking weather..." : "Suggest price"}
+                  </button>
+                </div>
                 <input
                   type="number"
                   min="0"
@@ -133,6 +170,16 @@ export default function Marketplace() {
                   className="mt-1.5 w-full rounded-xl border border-sand-dark/80 bg-cream/70 px-4 py-2.5 text-sm text-forest-900 focus:border-forest-800 focus:bg-white focus:outline-none"
                 />
               </label>
+              {suggestError && (
+                <p className="text-xs text-red-700">{suggestError}</p>
+              )}
+              {suggestion && !suggestError && (
+                <p className="text-xs text-forest-800/70">
+                  Based on today's weather ({suggestion.weather_condition},{" "}
+                  {suggestion.cloud_cover_pct}% cloud cover), we suggest{" "}
+                  {suggestion.suggested_price_tokens} tokens.
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={submitting}
